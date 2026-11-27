@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新增信控资料 · 签约主体选择</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#26354a;font:14px "Microsoft YaHei",sans-serif}main{max-width:1080px;margin:48px auto;background:white;border:1px solid #dce4ed;border-radius:10px;box-shadow:0 12px 42px #21374a16}header{padding:18px 24px;border-bottom:1px solid #e8edf3;font-size:18px;font-weight:650}form{padding:18px 24px}h2{background:#edf5ff;color:#2161a8;margin:0;padding:12px 16px;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;padding:20px 0}.field{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:10px}.label{text-align:right;padding-top:9px}.required:before{content:'* ';color:#c53b46}input,select,textarea,button{font:inherit}input:not([type=checkbox],[type=file]),select,textarea,.trigger{border:1px solid #ccd7e4;border-radius:5px;min-width:0;width:100%;padding:8px 10px;background:white;color:inherit}.dates{display:flex;align-items:center;gap:6px}.wide{grid-column:1/-1}textarea{resize:vertical}button{cursor:pointer}.picker{position:relative}.trigger{display:flex;align-items:center;gap:8px;text-align:left;height:38px}.summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.muted{color:#56677b}.link{background:none;border:0;color:#175fae;padding:4px 2px;white-space:nowrap}.trigger:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #3a83dc;outline-offset:1px}.panel{position:absolute;z-index:1;top:calc(100% + 6px);left:0;width:min(425px,100%);background:white;border:1px solid #cad8ea;border-radius:8px;box-shadow:0 8px 25px #21374a28}.panel[hidden]{display:none}.toolbar,.panel-footer{padding:10px 12px}.toolbar{border-bottom:1px solid #e8edf3}.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}.rows{max-height:240px;overflow:auto;padding:4px 8px}.row{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:4px;cursor:pointer}.row:hover{background:#edf5ff}.group{display:flex;justify-content:space-between;align-items:center;background:#f3f6fa;padding:4px 7px;font-weight:600}.panel-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e8edf3}.primary{background:#2268b9;color:white;border:0;border-radius:5px;padding:7px 16px}.empty{padding:14px 8px;color:#56677b}.upload{padding-top:7px}.control{display:flex;gap:8px;align-items:center}.control .link[hidden]{display:none}.hint{color:#56677b;font-size:12px;padding-top:4px}@media(max-width:760px){main{margin:12px}.grid{grid-template-columns:1fr}form{padding:12px}.field{grid-template-columns:98px minmax(0,1fr)}.dates{flex-wrap:wrap}}
+</style>
+<main>
+<header>新增信控资料</header>
+<form onsubmit="return false">
+<h2>基础信息</h2>
+<div class="grid">
+<div class="field"><label class="label required" for="type">类型</label><select id="type"><option>担保函</option></select></div>
+<div class="field"><span class="label required">效期</span><div class="dates"><input aria-label="开始日期" type="date"> 至 <input aria-label="结束日期" type="date"></div></div>
+<div class="field"><label class="label required" for="limit">最高额度（万）</label><input id="limit" type="number" placeholder="请输入最高额度"></div>
+<div class="field"><label class="label required" for="guarantor">担保人</label><input id="guarantor" placeholder="请输入担保人"></div>
+<div class="field"><span class="label required" id="company-label">我司签约主体</span>
+<div class="picker" id="picker">
+<div class="control"><button type="button" class="trigger" id="trigger" aria-labelledby="company-label summary" aria-expanded="false" aria-controls="panel"><span class="summary muted" id="summary">请选择我司签约主体</span><span aria-hidden="true">⌄</span></button><button type="button" class="link" id="review" hidden>查看已选</button></div>
+<section class="panel" id="panel" aria-label="选择我司签约主体" hidden>
+<div class="toolbar"><input id="search" type="search" aria-label="搜索签约主体" placeholder="输入公司简称或城市"><div class="bar"><button type="button" class="link" id="batch"></button><button type="button" class="link" id="mode"></button></div></div>
+<div class="rows" id="rows"></div>
+<div class="panel-footer"><span id="count" role="status"></span><button type="button" class="primary" id="done">完成</button></div>
+</section>
+</div></div>
+<div class="field wide"><label class="label required" for="attachment">文件</label><div class="upload"><input type="file" id="attachment"><div class="hint">上限 1 个，最大 20MB/个</div></div></div>
+<div class="field wide"><label class="label" for="remark">备注</label><textarea id="remark" maxlength="500" rows="3" placeholder="请输入备注信息"></textarea></div>
+</div>
+</form>
+</main>
+<script>
+const groups = [
+  {name:'北京科瑞', items:['北京科瑞', ...['深圳','成都','广州','上海','南京','武汉','沈阳','太原','郑州','石家庄','重庆'].map(city => '北京科瑞-' + city + '分公司')]},
+  {name:'四川科瑞', items:['四川科瑞','四川科瑞-北京分公司','四川科瑞-成都分公司']},
+  {name:'其他主体', items:['四川九洲科瑞','成都九洲科瑞']}
+];
+const selected = new Set();
+const picker = document.querySelector('#picker');
+const trigger = document.querySelector('#trigger');
+const panel = document.querySelector('#panel');
+const search = document.querySelector('#search');
+const rows = document.querySelector('#rows');
+const summary = document.querySelector('#summary');
+const review = document.querySelector('#review');
+const batch = document.querySelector('#batch');
+const mode = document.querySelector('#mode');
+const count = document.querySelector('#count');
+let selectedOnly = false;
+
+function closePanel(restoreFocus = false) {
+  panel.hidden = true;
+  trigger.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) trigger.focus();
+}
+
+function openPanel(showSelected) {
+  selectedOnly = showSelected;
+  search.value = '';
+  panel.hidden = false;
+  trigger.setAttribute('aria-expanded', 'true');
+  render();
+  (showSelected ? mode : search).focus();
+}
+
+function updateSelection(items, checked) {
+  for (const item of items) {
+    if (checked) selected.add(item);
+    else selected.delete(item);
+  }
+  render();
+}
+
+function render() {
+  const activeItem = document.activeElement.dataset.item;
+  const activeGroup = document.activeElement.dataset.group;
+  const scrollTop = rows.scrollTop;
+  const keyword = search.value.trim().toLowerCase();
+  const matchingGroups = groups.map(group => ({
+    name:group.name,
+    items:group.items.filter(item => selectedOnly ? selected.has(item) : item.toLowerCase().includes(keyword))
+  })).filter(group => group.items.length);
+  const matches = matchingGroups.flatMap(group => group.items);
+  const size = selected.size;
+  const first = selected.values().next().value;
+  summary.textContent = size > 1 ? first + ' · 另 ' + (size - 1) + ' 家' : first || '请选择我司签约主体';
+  summary.classList.toggle('muted', !size);
+  review.hidden = !size;
+  count.textContent = '已选 ' + size + ' 家';
+  mode.textContent = selectedOnly ? '返回选择' : '只看已选 (' + size + ')';
+  search.hidden = selectedOnly;
+  batch.hidden = selectedOnly || !matches.length;
+  const allSelected = matches.every(item => selected.has(item));
+  batch.textContent = (allSelected ? '取消选择' : '选中') + (keyword ? '搜索结果' : '全部主体') + '（' + matches.length + ' 家）';
+  batch.onclick = () => updateSelection(matches, !allSelected);
+  rows.replaceChildren();
+
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = selectedOnly ? '暂无已选主体' : '没有匹配的主体，请换个关键词';
+    rows.append(empty);
+  }
+
+  for (const group of matchingGroups) {
+    const heading = document.createElement('div');
+    heading.className = 'group';
+    const title = document.createElement('span');
+    title.textContent = group.name;
+    heading.append(title);
+    if (!selectedOnly && !keyword && group.items.length > 1) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.className = 'link';
+      control.dataset.group = group.name;
+      const groupSelected = group.items.every(item => selected.has(item));
+      control.textContent = (groupSelected ? '取消本组' : '选中本组') + '（' + group.items.length + ' 家）';
+      control.setAttribute('aria-label', control.textContent + ' ' + group.name);
+      control.onclick = () => updateSelection(group.items, !groupSelected);
+      heading.append(control);
+    }
+    rows.append(heading);
+    for (const item of group.items) {
+      const label = document.createElement('label');
+      label.className = 'row';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.dataset.item = item;
+      checkbox.checked = selected.has(item);
+      checkbox.onchange = () => updateSelection([item], checkbox.checked);
+      label.append(checkbox, item);
+      rows.append(label);
+    }
+  }
+
+  rows.scrollTop = scrollTop;
+  if (activeItem || activeGroup) {
+    const replacement = [...rows.querySelectorAll('[data-item], [data-group]')].find(
+      element => activeItem ? element.dataset.item === activeItem : element.dataset.group === activeGroup
+    );
+    (replacement || rows.querySelector('[data-item]') || mode).focus({preventScroll:true});
+  }
+}
+
+trigger.onclick = () => panel.hidden ? openPanel(false) : closePanel();
+review.onclick = () => openPanel(true);
+mode.onclick = () => {
+  selectedOnly = !selectedOnly;
+  render();
+  if (!selectedOnly) search.focus();
+};
+search.oninput = () => {
+  render();
+  rows.scrollTop = 0;
+};
+document.querySelector('#done').onclick = () => closePanel(true);
+document.addEventListener('pointerdown', event => {
+  if (!picker.contains(event.target)) closePanel();
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !panel.hidden) {
+    event.preventDefault();
+    closePanel(true);
+  }
+});
+</script>
+</html>
