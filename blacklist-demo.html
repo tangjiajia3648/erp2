@@ -1,0 +1,349 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>修改黑名单 · 交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#303133;font:14px "Microsoft YaHei",sans-serif}header{background:#243548;color:white;padding:15px 24px}main{background:white;max-width:1100px;margin:24px auto;border:1px solid #dcdfe6}section,h2,footer{padding:16px 24px;margin:0}h2,footer{border-block-end:1px solid #ebeef5}footer{text-align:right;border-block-start:1px solid #ebeef5}h3{font-size:15px;border-left:3px solid #409eff;padding-left:9px}label{margin-right:16px}button,input,select,textarea{font:inherit;padding:7px 10px;border:1px solid #dcdfe6;border-radius:4px;background:white;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}.blue{background:#409eff;color:white;border-color:#409eff}textarea{display:block;width:100%;margin-top:9px}dialog{width:min(820px,95vw);border:1px solid #ebeef5;border-radius:4px;padding:0;color:inherit}dialog::backdrop{background:#0006}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #ebeef5;padding:8px;text-align:left}th{background:#f5f7fa}small,#notice{color:#92400e}#demo{margin:14px auto;max-width:1100px}#page{display:flex;justify-content:space-between;align-items:center}.changed{background:#f0f7ff}
+main{position:fixed;right:0;top:0;bottom:0;width:min(960px,95vw);margin:0;display:flex;flex-direction:column;box-shadow:-4px 0 18px #0002}main>section{overflow:auto;flex:1}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid label{display:grid;grid-template-columns:105px 1fr;align-items:start;margin:0}.formgrid textarea{margin:0}.wide{grid-column:span 2}.info{padding-bottom:12px;border-bottom:1px solid #ebeef5}.info a{color:#409eff}#open,#openSupplier{margin-left:12px;color:#409eff}#demo{margin:16px 24px;max-width:24vw}dialog{max-height:90vh}dialog section{max-height:65vh;overflow:auto}body{background:#e8eaed }header{display:none}main{width:60vw;background:#fff;border:0;border-top:2px solid #1890ff;box-shadow:none}main>h2{height:46px;padding:12px 20px;font-size:16px}main>section{padding:19px 20px}main>footer{padding:15px 20px;background:#f3f5fa}main>footer button{margin-left:6px}.info{background:#f3f6f9;border:0;border-radius:4px;padding:18px 6%;min-height:103px;align-content:start;row-gap:18px;color:#607385}.black-section{margin-top:16px;border:1px solid #dfe3eb;border-radius:4px;background:#f8f8f9;padding:16px;min-height:196px}.black-section h3{border:0;border-bottom:1px solid #dfe3eb;padding:0 0 8px;margin:0 0 16px;display:flex;align-items:center;justify-content:space-between}.black-section .formgrid label{grid-template-columns: minmax(64px,120px) 1fr;align-items:baseline}.black-section textarea{height:66px}.black-section select{width:100%}#demo{position:fixed;bottom:9px;left:4vw;background:#fafbfc;padding:6px;margin:0;max-width:34vw}.window-icons{float:right;color:#657684;letter-spacing:8px}#notice:empty{display:none}dialog{width:min(1060px,96vw)}dialog section{overflow:auto}dialog td select{min-width:95px;width:100%}.related-panel{margin-top:16px;border:1px solid #dfe3eb;border-radius:4px;background:white}.related-panel h2,.related-panel section,.related-panel footer{padding:10px 12px}.related-panel h2{font-size:14px}.related-panel table select{width:100%}#openSupplier{color:#409eff}.relation-toggle{font-weight:normal;color:#606266;margin:0;display:flex;align-items:center;gap:5px}.related-panel div:has(> span + span){display:flex;justify-content:space-between}.relation-toggle{margin:14px 0 0}.related-panel h2{display:flex;align-items:center;justify-content:space-between;gap:8px}.related-panel h2 button{font-size:13px}.restore-row{white-space:nowrap;color:#1675ce;border:0;padding:3px;background:transparent}button.relation-toggle{background:transparent;border:0;padding:0;color:#1675ce}.relation-toggle{display:inline-flex}.relation-fold{border:0;background:transparent;color:#1675ce;padding:4px 8px;margin-left:8px}.list-actions{position:absolute;left:9vw;top:15.2vw;z-index:1}.list-actions summary{cursor:pointer;list-style:none;border-radius:3px;background:#abcae3;color:#4a6378;width:22px;text-align:center;font-weight:bold}.list-actions>div{position:absolute;white-space:nowrap;background:#fff;box-shadow:0 2px 8px #0003}.list-actions button{border:0}main[hidden],#demo[hidden]{display:none}.list-cover{position:fixed;left:40vw;right:0;top:0;bottom:0;background:#f5f7fa;border-left:1px solid #dcdfe6;padding:16px}.list-heading{background:#fff;padding:12px;color:#303133;font-weight:bold}main{z-index:2}#demo{z-index:3}.list-actions button{display:block;width:100%;text-align:left}.list-view{min-height:100vh;background:#f1f4f7}.list-crumb{background:white;padding:18px 24px;border-bottom:1px solid #dfe3eb}.list-view section{background:white;margin:16px}.list-view table{margin-bottom:0}.row-actions{position:relative}.row-actions summary{list-style:none;cursor:pointer;text-align:center;font-weight:bold}.row-actions div{position:absolute;z-index:1;background:white;box-shadow:0 2px 8px #0003;white-space:nowrap}.row-actions button{display:block;width:100%;text-align:left;border:0}#listNotice:empty{display:none}.black-status{color:#909399}.black-status.effective{color:#67c23a}.list-sort{border:0;padding:0;background:transparent;font-weight:inherit}.list-view section{overflow:auto}.list-view th{white-space:nowrap}.list-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.filters{display:inline-block;position:relative}.filters summary{cursor:pointer}.filters[open]{padding:6px;background:white;border:1px solid #dfe3eb}.filters label,#createRoles label{display:inline-flex;gap:6px;align-items:center;margin:5px 8px 5px 0}#filterFields{max-width:520px}.list-view .list-search{margin:0}#createDialog [hidden]{display:none}#createNotice{color:#b45309}.list-view{padding-left:50px;background:#e8edf3}.erp-rail{position:fixed;inset:0 auto 0 0;width:50px;background:#e4ebf1;color:#748391;display:flex;flex-direction:column;text-align:center;font-size:19px}.erp-rail strong{color:#168ce3;padding:11px 0;font-size:26px}.erp-rail span{padding:9px 0}.erp-rail .selected{background:#c5e0f8;color:#354659}.list-crumb{height:50px;display:flex;align-items:center;padding:0 14px;color:#53697b}.erp-tabs{display:flex;gap:6px;padding:8px 8px 0;background:#dce3eb}.erp-tabs span{background:#f2f5f8;padding:8px 14px;border-radius:4px 4px 0 0}.erp-tabs .selected{background:white;color:#168ce3}.list-view section{margin:0 8px;background:#fff;padding:0;min-height:75vh}.list-view h3{margin:0;padding:13px 12px 10px;border:0;border-bottom:1px solid #dcdfe6;color:#53697b;font-weight:normal}.list-toolbar{padding:8px 12px}.list-view table{margin:0}.list-view th,.list-view td{padding:7px 10px}.list-view th{color:#53697b;background:#f3f5f8}.list-view .changed{background:#dcedfc}.list-view:has(~ main:not([hidden]))::after{content:"";position:fixed;inset:0;background:#34465c1a;pointer-events:none}.list-view .blue{background:#409eff}.info{font-size:13px}.black-section .formgrid label{grid-template-columns:minmax(48px,25%) minmax(0,1fr);font-size:13px}.black-section select,.black-section textarea{min-width:0}.related-panel table{table-layout:auto}.related-panel td,.related-panel th{padding:6px}.related-panel td select{min-width:0;font-size:12px;padding:6px 3px}.restore-row{white-space:normal;font-size:12px}.related-panel h2{flex-wrap:wrap}.related-panel input{max-width:100%}#demo{bottom:8px;opacity:.85}
+.list-view{padding-left:0;background:#fff}.list-view section{margin:0}.erp-tabs{padding-left:0}.list-toolbar .filters{position:relative;z-index:2}#editor .black-section .formgrid{--label-width:76px}#editor .black-section .formgrid label{grid-template-columns:var(--label-width) minmax(0,1fr);align-items:center}#editor .black-section .formgrid label.wide{align-items:start}#editor .wide textarea{width:100%}#editorClose{border:0;background:transparent;letter-spacing:0;padding:0 4px;font-size:20px}#createDialog.create-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:60vw;max-width:none;height:100%;max-height:none;border:0;border-top:2px solid #1890ff;border-radius:0;background:#fff}
+#createDialog[open]{display:flex;flex-direction:column}
+#createDialog::backdrop{background:#34465c1a}
+#createDialog>h2{height:46px;padding:12px 20px;font-size:16px}
+#createDialog>section{flex:1;overflow:auto;max-height:none;padding:19px 20px}
+#createDialog>footer{padding:15px 20px;background:#f3f5fa}
+#createClose{float:right;border:0;padding:0 4px;color:#657684;font-size:20px}
+#createDialog .formgrid label{grid-template-columns:76px minmax(0,1fr);align-items:center}
+#createDialog .formgrid label.wide{align-items:start}
+#createDialog textarea{width:100%;min-width:0}
+#createDialog .create-tabs{border-bottom:1px solid #dfe3eb;margin:-6px 0 16px}
+#createDialog .create-tabs span{display:inline-block;padding:0 12px 13px;color:#409eff;border-bottom:2px solid #1890ff}
+#createDialog .create-form-row{display:grid;grid-template-columns:120px minmax(0,288px);gap:12px;align-items:center;margin:0 0 14px}
+#createDialog .create-form-row>span{text-align:right;color:#657684}
+#createDialog .create-form-row i{color:#f56c6c;font-style:normal}
+#createDialog #createRoles{display:flex;gap:12px}
+#createDialog #createRoles label{white-space:nowrap;margin:0}
+#createDialog #createRoles label:has(input:disabled){color:#b7beca}
+#createDialog #createRoles input{padding:0;margin:0}
+#createDialog .create-company-info{margin:0 0 14px 132px;color:#657684}
+#createDialog #createUnit:invalid{color:#b7beca}
+#createDialog details.related-panel summary{cursor:pointer;padding:10px 12px;color:#1675ce}.blacklist-drawer .black-section .formgrid label{grid-template-columns:76px minmax(0,1fr);align-items:center}.blacklist-drawer .black-section .formgrid label.wide{align-items:start}.blacklist-drawer .black-section textarea{height:66px}.blacklist-drawer>section{padding:19px 20px}.blacklist-drawer>footer{padding:15px 20px;background:#f3f5fa}#historyRows td{white-space:pre-line}.relation-toggle[hidden],.relation-fold[hidden],.related-panel[hidden]{display:none}#demo{display:none!important}.related-reason{display:block;white-space:normal;color:#606266;margin-top:4px}</style>
+<header>ERP 管理系统　 /　 黑名单管理</header>
+<div class="list-view">
+ 
+ <div class="erp-tabs"><span>首页</span><span class="selected">黑名单管理　↻　×</span></div><section><h3>黑名单管理</h3>
+ <div class="list-toolbar"><button class="blue" id="createOpen">＋ 新增黑名单</button><div><label class="list-search"><input id="listQuery" placeholder="工商单位名称" aria-label="工商单位名称"> <button id="listSearch" type="button">查询</button></label> <details class="filters"><summary>筛选</summary><div id="filterFields"></div><button id="filterReset">重置</button> <button class="blue" id="filterApply">查询</button></details></div></div><p id="listNotice" role="status"></p>
+ <table><thead><tr><th>序号</th><th>操作</th><th><button class="list-sort" data-column="2">单据编号 ↕</button></th><th>工商单位</th><th>社会信用代码</th><th>是否客户</th><th>是否供应商</th><th>客户黑名单</th><th>供应商黑名单</th><th><button class="list-sort" data-column="9">末次操作时间 ↕</button></th><th>末次操作人</th></tr></thead>
+ <tbody id="listRows"><tr class="changed"><td>01</td><td><details class="row-actions"><summary aria-label="操作">⋮</summary><div><button type="button" id="editOpen">编辑</button><button type="button" id="historyOpen">变更记录</button></div></details></td><td>HMDM-78</td><td>华远示例集团</td><td>DEMO-CREDIT-001</td><td>是</td><td>是</td><td id="listCustomerStatus" class="black-status">生效</td><td id="listSupplierStatus" class="black-status">未生效</td><td id="listModified">2026-12-08 11:26:11</td><td>管理员</td></tr>
+ <tr><td>02</td><td>—</td><td>HMDM-77</td><td>示例制造公司</td><td>—</td><td>是</td><td>否</td><td class="black-status">生效</td><td class="black-status">未生效</td><td>—</td><td>—</td></tr>
+ <tr><td>03</td><td>—</td><td>HMDM-76</td><td>示例商贸公司</td><td>DEMO-CREDIT-003</td><td>是</td><td>否</td><td class="black-status">生效</td><td class="black-status">未生效</td><td>—</td><td>—</td></tr></tbody></table></section>
+</div><main id="editor" class="blacklist-drawer" hidden><h2>编辑黑名单 <button id="editorClose" class="window-icons" type="button" aria-label="关闭编辑黑名单">×</button></h2><section>
+<div class="formgrid info"><div>工商单位名称：<a id="editorCompany" href="#company">华远示例集团</a></div><div>社会信用代码：<span id="editorCredit">DEMO-CREDIT-001</span></div><div>是否客户：<span id="editorIsCustomer">是</span></div><div>是否供应商：<span id="editorIsSupplier">是</span></div></div>
+<div class="black-section"><h3>客户黑名单</h3>
+<div class="formgrid"><label>状态 <select id="mainStatus"><option>生效</option><option>未生效</option></select></label><label>类别 <select id="mainType"><option>0账期</option><option>停止新业务</option><option selected>业务提醒</option></select></label><label class="wide">说明原因 <textarea id="reason" rows="3" maxlength="500" placeholder="请输入说明原因"></textarea></label></div><label class="relation-toggle"><input type="checkbox" id="open" checked><span>同步修改关联企业</span></label><button type="button" class="relation-fold" id="openFold" aria-expanded="false">展开</button>
+</div><div class="black-section"><h3>供应商黑名单</h3>
+<div class="formgrid"><label>状态 <select id="supplierStatus"><option>生效</option><option selected>未生效</option></select></label><label>类别 <select id="supplierType"><option value="" selected>请选择</option><option>停止新业务</option><option>业务提醒</option></select></label><label class="wide">说明原因 <textarea id="supplierReason" rows="3" maxlength="500" placeholder="请输入说明原因"></textarea></label></div><label class="relation-toggle"><input type="checkbox" id="openSupplier" checked><span>同步修改关联企业</span></label><button type="button" class="relation-fold" id="openSupplierFold" aria-expanded="false">展开</button>
+</div><p id="notice" role="status"></p></section><footer><button id="reset">取消</button> <button class="blue" id="save">确定</button></footer></main>
+<div id="demo" hidden><button id="simulate">模拟后台状态变化</button> <small id="simText">演示用。先修改关联企业，再模拟变化并保存。</small></div>
+<template id="relatedTemplate"><div class="related-panel"><h2 id="modalTitle">关联企业 <button id="syncAll" type="button" class="blue">同步全部关联企业</button></h2><section><input id="query" placeholder="请输入工商单位名称" aria-label="工商单位名称">
+<table><thead><tr><th>工商单位名称</th><th>关联关系</th><th>状态</th><th>类别</th><th>说明原因</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="page"><span id="count"></span><span><button id="prev">上一页</button> <span id="pages"></span> <button id="next">下一页</button></span></div></section>
+<footer><span id="changed"></span>　</footer></div></template>
+<dialog id="historyDialog" aria-labelledby="historyTitle">
+ <h2 id="historyTitle">变更记录</h2>
+ <section><table><thead><tr><th>操作编号</th><th>时间</th><th>工商单位</th><th>身份</th><th>变更内容</th><th>来源</th></tr></thead><tbody id="historyRows"></tbody></table></section>
+ <footer><button type="button" id="historyClose">关闭</button></footer>
+</dialog>
+<dialog id="createDialog" class="create-drawer blacklist-drawer" aria-labelledby="createTitle">
+<h2 id="createTitle">新增黑名单 <button id="createClose" type="button" aria-label="关闭新增黑名单">×</button></h2>
+<section><div class="create-tabs"><span>黑名单信息</span></div><label class="create-form-row"><span><i>*</i> 选择工商单位</span><select id="createUnit" required><option value="">请选择</option><option value="91210000DEMO000001">华远科技（示例）</option><option value="91210000DEMO000002">明达商贸（示例）</option></select></label>
+<div id="createInfo" class="create-company-info" hidden><p id="createCompany"></p><p>是否客户：是　　是否供应商：是</p></div><div class="create-form-row"><span><i>*</i> 拉黑类型</span><div id="createRoles"></div></div><div id="createFields"></div><p id="createNotice" role="status"></p>
+</section><footer><button id="createCancel">取消</button> <button id="createSave" class="blue">保存</button></footer>
+</dialog>
+<script>
+const el=id=>document.getElementById(id);
+function updateStatusColors(){
+ for(const cell of el('listRows').querySelectorAll('.black-status'))cell.classList.toggle('effective',cell.textContent==='生效');
+}
+updateStatusColors();
+el('listSearch').onclick=()=>{
+ const query=el('listQuery').value.trim();
+ const name=el('filterName').value.trim();
+ const from=el('filterFrom').value, to=el('filterTo').value;
+ for(const row of el('listRows').rows){
+  const date=row.cells[9].textContent.slice(0,10);
+  row.hidden=!row.cells[3].textContent.includes(query)||!row.cells[3].textContent.includes(name)
+   ||filterSpecs.some(([id,,index])=>el(id).value&&row.cells[index].textContent!==el(id).value)
+   ||Boolean(from&&(!date.match(/^\d{4}/)||date<from))||Boolean(to&&(!date.match(/^\d{4}/)||date>to));
+ }
+};
+const filterSpecs=[['filterCustomer','是否客户',5,['是','否']],['filterSupplier','是否供应商',6,['是','否']],['filterCustomerStatus','客户黑名单',7,['生效','未生效']],['filterSupplierStatus','供应商黑名单',8,['生效','未生效']]];
+el('filterFields').innerHTML='<label>工商单位 <input id="filterName"></label>'+filterSpecs.map(([id,label,,values])=>'<label>'+label+' <select id="'+id+'"><option value="">请选择</option>'+values.map(value=>'<option>'+value+'</option>').join('')+'</select></label>').join('')+'<label>末次操作时间 <input type="date" id="filterFrom"> 至 <input type="date" id="filterTo"></label>';
+el('filterApply').onclick=()=>{el('listSearch').click();el('filterApply').closest('details').open=false;};
+el('filterReset').onclick=()=>{for(const field of el('filterFields').querySelectorAll('input,select'))field.value='';el('listSearch').click();};
+el('listQuery').onkeydown=event=>{if(event.key==='Enter')el('listSearch').click();};
+for(const button of document.querySelectorAll('.list-sort')){
+ button.onclick=()=>{
+  const index=Number(button.dataset.column), direction=button.dataset.direction==='asc'?-1:1;
+  button.dataset.direction=direction===1?'asc':'desc';
+  const rows=[...el('listRows').rows].sort((left,right)=>direction*left.cells[index].textContent.localeCompare(right.cells[index].textContent,'zh-CN',{numeric:true}));
+  rows.forEach((row,i)=>{row.cells[0].textContent=String(i+1).padStart(2,'0');el('listRows').append(row);});
+ };
+}
+const statuses=['生效','未生效'], types=['0账期','停止新业务','业务提醒'];
+const backend=Array.from({length:28},(_,id)=>({id,name:['华远控股','华远商贸','华远服务'][id] || '华远关联企业 '+(id+1),relation:id===0?'母公司':'关联企业',status:statuses[id%3===2?1:0],type:types[id%3]}));
+const supplierTypes=['停止新业务','业务提醒'];
+const supplierRows=backend.slice(0,2).concat(Array.from({length:15},(_,i)=>({id:28+i,name:"供应商关联企业 "+(i+1),relation:"关联企业",status:statuses[i%2]}))).map((row,i)=>({...row,type:supplierTypes[i%2]}));
+const groups={
+ customer:{label:'客户',rows:backend,baseline:structuredClone(backend),pending:new Map(),types},
+ supplier:{label:'供应商',rows:supplierRows,baseline:structuredClone(supplierRows),pending:new Map(),types:supplierTypes}
+};
+const fieldIds=['mainStatus','mainType','reason','supplierStatus','supplierType','supplierReason'];
+const mainValues=()=>fieldIds.map(id=>el(id).value);
+let mainSaved=mainValues();
+const history=[];
+let operationNumber=0;
+let nextCode=139;
+function syncReason(company,reason){
+ const detail=reason.trim();
+ return '来源于 '+company+' 同步修改。'+(detail?company+'本次说明：'+detail:'');
+}
+const createSideNames=['客户','供应商'];
+el('createFields').innerHTML=createSideNames.map((name,i)=>'<div class="black-section" id="createSection'+i+'" hidden><h3>'+name+'黑名单</h3><div class="formgrid"><label>状态 <select id="createStatus'+i+'"><option>生效</option><option>未生效</option></select></label><label>类别 <select id="createType'+i+'"><option value="">请选择</option><option>停止新业务</option><option>业务提醒</option>'+(i===0?'<option>0账期</option>':'')+'</select></label><label class="wide">说明原因 <textarea placeholder="请输入说明原因" maxlength="500"></textarea></label></div></div>').join('');
+for(const [i,name] of createSideNames.entries()){
+ const label=document.createElement('label'), box=document.createElement('input');
+ box.type='checkbox';box.disabled=true;box.id='createRole'+i;
+ box.onchange=()=>{el('createSection'+i).hidden=!box.checked;};
+ label.append(box,name);el('createRoles').append(label);
+}
+const createRelated=[backend.slice(0,3),supplierRows.slice(-2)];
+const createRelatedInputs=createRelated.map((enterprises,i)=>{
+ const panel=document.createElement('div');
+ panel.className='related-panel';
+ panel.innerHTML='<h2>关联企业 <button type="button" class="blue">同步全部关联企业（'+enterprises.length+' 家）</button></h2><section><table><thead><tr><th>工商单位名称</th><th>关联关系</th><th>状态</th><th>类别</th><th>说明原因</th></tr></thead><tbody></tbody></table></section>';
+ const rows=enterprises.map(enterprise=>{
+  const tr=panel.querySelector('tbody').insertRow();
+  tr.insertCell().textContent=enterprise.name;
+  tr.insertCell().textContent=enterprise.relation;
+  for(const field of ['Status','Type']){
+   const select=el('create'+field+i).cloneNode(true);
+   select.removeAttribute('id');
+   tr.insertCell().append(select);
+  }
+  const [status,type]=tr.querySelectorAll('select');
+  const row={enterprise,status,type,selected:false};
+  const reasonCell=tr.insertCell();
+  const updateReason=()=>{reasonCell.textContent=row.selected?syncReason(el('createUnit').selectedOptions[0].text,el('createSection'+i).querySelector('textarea').value):'—';};
+  row.mark=selected=>{row.selected=selected;updateReason();};
+  status.onchange=type.onchange=()=>row.mark(true);
+  el('createSection'+i).querySelector('textarea').addEventListener('input',updateReason);
+    return row;
+ });
+ panel.querySelector('button').onclick=()=>{
+  for(const row of rows){
+   row.mark(true);
+   row.status.value=el('createStatus'+i).value;
+   row.type.value=el('createType'+i).value;
+  }
+ };
+ const label=document.createElement('label');
+ label.className='relation-toggle';
+ const toggle=document.createElement('input');
+ toggle.type='checkbox';toggle.checked=true;
+ label.append(toggle,'同步修改关联企业（'+enterprises.length+' 家）');
+ const fold=document.createElement('button');
+ fold.type='button';fold.className='relation-fold';
+ panel.id='createRelatedPanel'+i;
+ fold.setAttribute('aria-controls',panel.id);
+ function show(expanded){
+  panel.hidden=!expanded;
+  fold.textContent=expanded?'收起':'展开';
+  fold.disabled=!toggle.checked;
+  fold.setAttribute('aria-expanded',String(expanded));
+ }
+ fold.onclick=()=>show(panel.hidden);
+ toggle.onchange=()=>show(false);
+ el('createSection'+i).append(label,fold,panel);
+ show(false);
+ rows.toggle=toggle;
+ rows.showDefault=()=>show(enterprises.length>0);
+ label.hidden=!enterprises.length;fold.hidden=!enterprises.length;
+ return rows;
+});
+el('createUnit').onchange=()=>{
+ for(const rows of createRelatedInputs){
+  rows.toggle.checked=true;
+  rows.showDefault();
+  for(const row of rows){row.mark(false);row.status.selectedIndex=0;row.type.selectedIndex=0;}
+ }
+ const field=el('createUnit');
+ el('createInfo').hidden=!field.value;
+ el('createCompany').textContent=field.value?'工商单位名称：'+field.selectedOptions[0].text+'　　社会信用代码：'+field.value:'';
+ for(const i of [0,1]){const role=el('createRole'+i);role.disabled=!field.value;role.checked=Boolean(field.value);role.onchange();}
+};
+el('createOpen').onclick=()=>{
+ for(const field of el('createDialog').querySelectorAll('select,textarea'))field.selectedIndex!==undefined?field.selectedIndex=0:field.value='';
+ el('createUnit').onchange();el('createNotice').textContent='';el('createDialog').showModal();
+};
+el('createClose').onclick=el('createCancel').onclick=()=>el('createDialog').close();
+el('createSave').onclick=()=>{
+ const unit=el('createUnit'), roles=[0,1].filter(i=>el('createRole'+i).checked);
+ if(!unit.value||!roles.length){el('createNotice').textContent='请选择工商单位和拉黑类型。';return;}
+ if(roles.some(i=>el('createStatus'+i).value==='生效'&&!el('createType'+i).value)){el('createNotice').textContent='请选择生效黑名单的类别。';return;}
+ if([...el('listRows').rows].some(row=>row.cells[4].textContent===unit.value)){el('createNotice').textContent='该工商单位已有黑名单记录。';return;}
+ const linked=roles.filter(i=>createRelatedInputs[i].toggle.checked).flatMap(i=>createRelatedInputs[i].filter(item=>item.selected).map(item=>({...item,side:i})));
+ if(linked.some(item=>item.status.value==='生效'&&!item.type.value)){el('createNotice').textContent='请选择生效关联企业的黑名单类别。';return;}
+ const additions=new Map([[unit.value,{name:unit.selectedOptions[0].text,values:[0,1].flatMap(i=>roles.includes(i)?[el('createStatus'+i).value,el('createType'+i).value,el('createSection'+i).querySelector('textarea').value]:['未生效','',''])}]]);
+ for(const item of linked){
+  const key='DEMO-REL-'+item.enterprise.id;
+  if([...el('listRows').rows].some(row=>row.cells[4].textContent===key)){el('createNotice').textContent=item.enterprise.name+'已有黑名单记录，请从列表编辑。';return;}
+  if(!additions.has(key))additions.set(key,{name:item.enterprise.name,values:['未生效','','','未生效','','']});
+  additions.get(key).values.splice(item.side*3,3,item.status.value,item.type.value,syncReason(unit.selectedOptions[0].text,el('createSection'+item.side).querySelector('textarea').value));
+ }
+ for(const [key,entry] of additions){
+  const row=el('listRows').insertRow(-1);
+  const cells=[String(el('listRows').rows.length).padStart(2,'0'),'—','HMDM-'+nextCode++,entry.name,key,'是','是',entry.values[0],entry.values[3],new Date().toLocaleString('sv-SE'),'管理员'];
+  cells.forEach((value,i)=>{const cell=row.insertCell();cell.textContent=value;if(i===7||i===8)cell.className='black-status';});
+  rowStates.set(row,{values:entry.values,related:[[],[]]});
+  addRowActions(row);
+ }
+  updateStatusColors();el('listSearch').click();el('createDialog').close();
+ el('listNotice').textContent='已新增 '+additions.size+' 条黑名单记录。';
+ recordOperation(unit.value,[...additions].map(([key,entry])=>[key,entry.name,['新增黑名单',...([2,5].filter(i=>entry.values[i]).map(i=>(i===2?'客户':'供应商')+'说明原因：'+entry.values[i]))].join('，'),key===unit.value?'直接新增':'由 '+unit.selectedOptions[0].text+' 同步新增']));
+};
+let current=el('listRows').rows[0];
+const rowStates=new WeakMap([[current,{values:mainSaved,related:Object.values(groups).map(group=>group.rows)}]]);
+function recordOperation(owner,entries){
+ const operation='BG-'+String(++operationNumber).padStart(4,'0');
+ history.unshift({owner,operation,time:new Date().toLocaleString('zh-CN',{hour12:false}),entries});
+}
+function showHistory(row){
+ const body=el('historyRows');body.replaceChildren();
+ const code=row.cells[4].textContent;
+ for(const record of history.filter(item=>item.owner===code||item.entries.some(entry=>entry[0]===code))){
+  const tr=body.insertRow(), entries=record.owner===code?record.entries:record.entries.filter(entry=>entry[0]===code);
+  for(const value of [record.operation,record.time,entries.map(e=>e[1]).join('、'),'—',entries.map(e=>e[1]+'：'+e[2]).join('\n'),entries.map(e=>e[3]).join('\n')])tr.insertCell().textContent=value;
+ }
+ if(!body.rows.length){const cell=body.insertRow().insertCell();cell.colSpan=6;cell.textContent='暂无变更记录';}
+ el('historyDialog').showModal();
+}
+el('historyClose').onclick=()=>el('historyDialog').close();
+function addRowActions(row){
+ const menu=document.createElement('details');menu.className='row-actions';
+ menu.innerHTML='<summary aria-label="操作">⋮</summary><div><button type="button">编辑</button><button type="button">变更记录</button></div>';
+ const [edit,log]=menu.querySelectorAll('button');
+ edit.onclick=()=>{menu.open=false;openEditor(row);};
+ log.onclick=()=>{menu.open=false;showHistory(row);};
+ row.cells[1].replaceChildren(menu);
+}
+for(const row of el('listRows').rows)addRowActions(row);
+const groupValues=Object.values(groups);
+const roleLabels=['客户','供应商'];
+const panels=groupValues.map((group,i)=>{
+ const toggle=el(i===0?'open':'openSupplier'), fold=el(toggle.id+'Fold');
+ const panel=el('relatedTemplate').content.firstElementChild.cloneNode(true);
+ const c=Object.fromEntries([...panel.querySelectorAll('[id]')].map(node=>[node.id,node]));
+ for(const node of Object.values(c))node.removeAttribute('id');
+ toggle.closest('.black-section').append(panel);
+ const synced=new Set(), overrides=new Map();
+ let page=1;
+ function apply(row){
+  const values=mainValues(), next={...row}, manually=overrides.get(row.id)||{};
+  for(const [field,offset] of [['status',0],['type',1]]){
+   const index=i*3+offset;
+   if(synced.has(row.id)&&values[index]!==mainSaved[index])next[field]=values[index];
+   if(field in manually)next[field]=manually[field];
+  }
+  if(next.status===row.status&&next.type===row.type)group.pending.delete(row.id);
+  else group.pending.set(row.id,next);
+ }
+ function refresh(){
+  const matches=group.baseline.filter(row=>row.name.includes(c.query.value.trim()));
+  const total=Math.max(1,Math.ceil(matches.length/10));page=Math.min(page,total);
+  c.rows.replaceChildren();
+  for(const row of matches.slice((page-1)*10,page*10)){
+   const tr=c.rows.insertRow(), updated=group.pending.get(row.id)||row;
+      const company=tr.insertCell();company.textContent=row.name;
+   tr.insertCell().textContent=row.relation;
+   for(const [field,options] of [['status',statuses],['type',group.types]]){
+    const control=document.createElement('select');
+    for(const option of options)control.add(new Option(option,option));
+    control.value=updated[field];
+    control.onchange=()=>{overrides.set(row.id,{...overrides.get(row.id),[field]:control.value});apply(row);refresh();};
+    tr.insertCell().append(control);
+   }
+   const changed=['status','type'].some(field=>row[field]!==updated[field]&&!(field in (overrides.get(row.id)||{})));
+   tr.insertCell().textContent=synced.has(row.id)&&changed?syncReason(current.cells[3].textContent,el(fieldIds[i*3+2]).value):(row.reason||'—');
+  }
+  if(!matches.length){const cell=c.rows.insertRow().insertCell();cell.colSpan=5;cell.textContent='没有符合条件的企业';}
+  c.count.textContent='共 '+matches.length+' 家';
+  c.pages.textContent=page+' / '+total;c.prev.disabled=page===1;c.next.disabled=page===total;
+  c.syncAll.textContent='同步全部关联企业（'+group.baseline.length+' 家）';
+  c.changed.textContent='实际变动 '+group.pending.size+' 家';
+  toggle.nextElementSibling.textContent='同步修改关联企业（'+group.baseline.length+' 家）';
+  fold.textContent=panel.hidden?'展开':'收起';fold.disabled=!toggle.checked;
+  fold.setAttribute('aria-expanded',String(!panel.hidden));
+ }
+ for(const id of fieldIds.slice(i*3,i*3+2))el(id).onchange=()=>{group.baseline.forEach(apply);refresh();};
+ el(fieldIds[i*3+2]).addEventListener('input',refresh);
+ c.query.oninput=()=>{page=1;refresh();};
+ c.prev.onclick=()=>{page--;refresh();};c.next.onclick=()=>{page++;refresh();};
+ c.syncAll.onclick=()=>{
+  if(!mainValues().slice(i*3,i*3+2).some((value,n)=>value!==mainSaved[i*3+n])){el('notice').textContent='请先修改当前企业的'+group.label+'状态或类别。';return;}
+  for(const row of group.baseline){synced.add(row.id);apply(row);}refresh();
+ };
+ fold.onclick=()=>{panel.hidden=!panel.hidden;refresh();};
+ toggle.onchange=()=>{if(!toggle.checked)panel.hidden=true;refresh();};
+ return {toggle,refresh,isSynced:(id,fields)=>synced.has(id)&&fields.some(field=>!(field in (overrides.get(id)||{}))),source:id=>synced.has(id)?'由 '+current.cells[3].textContent+' 同步修改':'单独修改',reset(){
+  synced.clear();overrides.clear();group.pending.clear();group.baseline=structuredClone(group.rows);
+  const hasRelated=group.baseline.length>0;
+  panel.hidden=!hasRelated;toggle.closest('.relation-toggle').hidden=!hasRelated;fold.hidden=!hasRelated;
+  toggle.checked=true;c.query.value='';page=1;refresh();
+ }};
+});
+function openEditor(row){
+ current=row;
+ const state=rowStates.get(row);
+ mainSaved=state?.values||[row.cells[7].textContent,'业务提醒','',row.cells[8].textContent,'',''];
+ fieldIds.forEach((id,i)=>el(id).value=mainSaved[i]);
+ ['editorCompany','editorCredit','editorIsCustomer','editorIsSupplier'].forEach((id,i)=>el(id).textContent=row.cells[i+3].textContent);
+ groupValues.forEach((group,i)=>{group.rows=structuredClone(state?.related[i]||[]);panels[i].reset();});
+ el('notice').textContent='';el('editor').hidden=false;el('editor').querySelector('section').scrollTop=0;
+}
+function closeEditor(){el('editor').hidden=true;el('demo').hidden=true;}
+el('reset').onclick=el('editorClose').onclick=closeEditor;
+el('save').onclick=()=>{
+ const values=mainValues(), code=current.cells[4].textContent, name=current.cells[3].textContent, entries=[];
+ for(const [i,group] of groupValues.entries()){
+  const labels=['状态','类别','说明原因'];
+  const fields=labels.flatMap((label,j)=>{const k=i*3+j;return values[k]===mainSaved[k]?[]:[label+' '+(mainSaved[k]||'—')+' → '+(values[k]||'—')];});
+  if(fields.length)entries.push([code,name,roleLabels[i]+' '+fields.join('，'),'修改当前企业']);
+  if(!panels[i].toggle.checked)continue;
+  for(const [id,next] of group.pending){
+   const old=group.baseline.find(row=>row.id===id);
+      const fieldsChanged=[['status','状态'],['type','类别']].filter(([field])=>old[field]!==next[field]);
+   const changes=fieldsChanged.map(([field,label])=>label+' '+old[field]+' → '+next[field]);
+   const synchronized=panels[i].isSynced(id,fieldsChanged.map(([field])=>field));
+   const reason=synchronized?syncReason(name,values[i*3+2]):(old.reason||'');
+   if((old.reason||'')!==reason)changes.push('说明原因 '+(old.reason||'—')+' → '+reason);
+   entries.push(['DEMO-REL-'+id,next.name,roleLabels[i]+' '+changes.join('，'),synchronized?panels[i].source(id):'单独修改']);
+  }
+ }
+ if(!entries.length){closeEditor();return;}
+ if(!window.confirm('确认保存以下改动？\n'+entries.map(e=>e[1]+' '+e[2]+'（'+e[3]+'）').join('\n')))return;
+ for(const [i,group] of groupValues.entries()){
+    if(panels[i].toggle.checked)group.rows=group.rows.map(row=>{
+   const next=group.pending.get(row.id);
+   if(!next)return row;
+   const fields=['status','type'].filter(field=>row[field]!==next[field]);
+   return panels[i].isSynced(row.id,fields)?{...next,reason:syncReason(name,values[i*3+2])}:next;
+  });
+ }
+ rowStates.set(current,{values,related:groupValues.map(group=>group.rows)});
+ current.cells[7].textContent=values[0];current.cells[8].textContent=values[3];current.cells[9].textContent=new Date().toLocaleString('sv-SE');
+ recordOperation(code,entries);updateStatusColors();closeEditor();el('listNotice').textContent='已保存黑名单变更。';
+};
+</script></html>
+
+
+
+
+
+
+
